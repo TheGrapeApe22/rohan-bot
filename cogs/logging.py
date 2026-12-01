@@ -27,13 +27,13 @@ class Logging(commands.Cog):
     async def log(self, ctx, *, message):
         timestamp = ctx.message.created_at.astimezone(timezone).strftime('%I:%M:%S %p')
         paths.LOGS.mkdir(parents=True, exist_ok=True)
-        out = f'{timestamp} ({ctx.author.name}): {message}\n'
+        out = f'{timestamp} ({ctx.author.name}): {message.replace('`', '`​')}\n'
         with self.current_log_path().open("a") as f:
             f.write(out)
         if ctx.interaction is None:
             await ctx.message.add_reaction('🧀')
         else:
-            await send(ctx, out)
+            await send(ctx, f'```{out}```')
 
     async def send_logs(self, ctx: commands.Context, message, include_hidden):
         if message is None:
